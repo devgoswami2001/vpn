@@ -1,0 +1,20 @@
+[Unit]
+Description=VipeeVPN gateway
+After=network-online.target nftables.service
+Wants=network-online.target
+[Service]
+User=vipee
+WorkingDirectory=/etc/vipee
+ExecStartPre=+/usr/local/sbin/vipee-firewall
+ExecStartPre=+/usr/sbin/sysctl -w net.ipv4.ip_forward=1
+ExecStart=/usr/local/bin/vipee-server
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

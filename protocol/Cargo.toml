@@ -1,0 +1,11 @@
+[package]
+name="vtp"
+version="0.1.0"
+edition="2021"
+[dependencies]
+anyhow="1"
+quinn={version="0.11",default-features=false,features=["runtime-tokio","rustls-ring"]}
+rustls={version="0.23",default-features=false,features=["std","ring"]}
+tokio={version="1",features=["full"]}
+[dev-dependencies]
+rcgen="0.13"

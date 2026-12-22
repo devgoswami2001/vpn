@@ -1,0 +1,6 @@
+[package]
+name="vipee"
+version="0.1.0"
+edition="2021"
+[target.'cfg(windows)'.dependencies]
+eframe={version="0.31",default-features=false,features=["glow","default_fonts"]}

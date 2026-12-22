@@ -1,0 +1,4 @@
+hostname = "vpn.vipee.network"
+port = 443
+kill_switch = true
+reconnect = true

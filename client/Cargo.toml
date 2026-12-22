@@ -1,0 +1,13 @@
+[package]
+name="vipee-client"
+version="0.1.0"
+edition="2021"
+[target.'cfg(windows)'.dependencies]
+vtp={path="../protocol"}
+tokio={version="1",features=["full"]}
+anyhow="1"
+quinn={version="0.11",default-features=false,features=["runtime-tokio","rustls-ring"]}
+wintun="0.5"
+windows-service="0.8"
+serde={version="1",features=["derive"]}
+toml="0.8"
